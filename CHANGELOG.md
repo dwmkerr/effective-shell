@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.56.0](https://github.com/dwmkerr/effective-shell/compare/v0.55.0...v0.56.0) (2026-12-11)
+
+
+### Features
+
+* add homepage terminal previews and a closing book CTA ([#447](https://github.com/dwmkerr/effective-shell/issues/447)) ([4e99466](https://github.com/dwmkerr/effective-shell/commit/4e99466870710b269af886b1f3f3d326af13e2c9))
+
 ## [0.55.0](https://github.com/dwmkerr/effective-shell/compare/v0.54.0...v0.55.0) (2026-12-11)
 
 
