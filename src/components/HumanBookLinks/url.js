@@ -1,11 +1,11 @@
 // Links to Effective Shell on Human Book, shared by the chapter lead and the
 // navbar (docusaurus.config.js, which can't import TypeScript).
-const BOOK_URL = 'https://humanbookproject.com/try/effective-shell';
+const BOOK_URL = 'https://humanbookproject.com/reader/effective-shell';
 
-// Each link names what the reader asked for (play=1, chat=1) so Human Book can
-// open in that mode once it supports it; until then every link opens the book.
+// Each link names what the reader asked for, in the Human Book reader's own
+// parameters: listen=1 starts narration and chat=1 opens chat once the book loads.
 const ACTION_PARAMS = {
-  listen: { play: '1' },
+  listen: { listen: '1' },
   chat: { chat: '1' },
   reader: {},
 };
