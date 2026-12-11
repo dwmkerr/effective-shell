@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.55.0](https://github.com/dwmkerr/effective-shell/compare/v0.54.0...v0.55.0) (2026-12-11)
+
+
+### Features
+
+* retheme the site with a green palette and denser navigation ([#444](https://github.com/dwmkerr/effective-shell/issues/444)) ([4719c62](https://github.com/dwmkerr/effective-shell/commit/4719c623cfd62eedecbc267d7411b86b4a86f77f))
+
+
+### Bug Fixes
+
+* point Human Book links at the reader page ([#446](https://github.com/dwmkerr/effective-shell/issues/446)) ([6d3b76f](https://github.com/dwmkerr/effective-shell/commit/6d3b76f3ce4bcf9651c202b78cfc3dc74155f553))
+
 ## [0.54.0](https://github.com/dwmkerr/effective-shell/compare/v0.53.0...v0.54.0) (2026-11-20)
 
 
