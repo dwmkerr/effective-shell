@@ -1,0 +1,107 @@
+.figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.terminal {
+  overflow: hidden;
+  border: 1px solid #424952;
+  border-radius: 10px;
+  background: #21252b;
+}
+
+.terminal svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.terminal [data-frame='0'],
+.terminal [data-frame='1'] {
+  opacity: 0;
+}
+
+/* Show the final frame before hydration and when motion is disabled. */
+.terminal [data-frame='2'] {
+  opacity: 1;
+}
+.animated [data-frame='0'] {
+  animation: firstFrame 4.8s step-end both;
+}
+.animated [data-frame='1'] {
+  animation: secondFrame 4.8s step-end both;
+}
+.animated [data-frame='2'] {
+  animation: finalFrame 4.8s step-end both;
+}
+
+@keyframes firstFrame {
+  0% {
+    opacity: 1;
+  }
+  33.333%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes secondFrame {
+  0% {
+    opacity: 0;
+  }
+  33.333% {
+    opacity: 1;
+  }
+  66.667%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes finalFrame {
+  0% {
+    opacity: 0;
+  }
+  66.667%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #535f59;
+}
+
+.replay {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 3px;
+  padding: 0.3rem 0;
+  background: transparent;
+  color: #236942;
+  font: inherit;
+  cursor: pointer;
+}
+
+.replay:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.replay:focus-visible {
+  outline: 3px solid #4a9eff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated [data-frame] {
+    animation: none;
+  }
+  .replay {
+    display: none;
+  }
+}
