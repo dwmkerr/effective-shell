@@ -2,6 +2,10 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import Head from '@docusaurus/Head';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import TerminalPreview from '../components/TerminalPreview';
+import CommandLine from '../components/TerminalPreview/command-line.svg';
+import ShellExpansion from '../components/TerminalPreview/shell-expansion.svg';
+import Pipelines from '../components/TerminalPreview/pipelines.svg';
 import styles from './index.module.css';
 
 function HeroSection() {
@@ -57,36 +61,57 @@ function HeroSection() {
 function FeatureSection() {
   const features = [
     {
-      title: 'Understand Your AI',
+      id: 'command-line',
+      title: 'Fly on the command line',
       description:
-        'AI regularly composes shell commands. Understanding the shell helps you verify and build on what AI generates.',
+        'Use keyboard shortcuts to move through long commands, fix mistakes and search your history.',
+      href: '/part-1-core-skills/fly-on-the-command-line/',
+      link: 'Learn the shortcuts',
+      Preview: CommandLine,
+      demoDescription:
+        'In Bash, Ctrl+A moves the cursor to the start of a command and Ctrl+E moves it to the end.',
     },
     {
-      title: 'Pipelines & Data',
+      id: 'understand-your-ai',
+      title: 'Understand your AI',
       description:
-        'Find, filter, and reshape data using grep, regex, and pipelines. Compose powerful commands from simple building blocks.',
+        'See how quotes, wildcards and pipes affect what the shell runs.',
+      href: '/part-6-advanced-techniques/understanding-shell-expansion/',
+      link: 'Understand shell expansion',
+      Preview: ShellExpansion,
+      demoDescription:
+        'In a directory containing app.log and build.log, printf with an unquoted *.log prints both filenames. Quoting "*.log" prints the literal pattern instead.',
     },
     {
-      title: 'Scripts & Automation',
+      id: 'pipelines',
+      title: 'Think in pipelines',
       description:
-        'Automate setup, configuration, and repetitive tasks. From one-liners to robust shell programs.',
-    },
-    {
-      title: 'Portable Toolkit',
-      description:
-        'Manage your environment with Git and dotfiles. Build workflows that scale across machines and projects.',
+        'Combine small tools to sort, filter and count text.',
+      href: '/part-2-core-skills/thinking-in-pipelines/',
+      link: 'Build your first pipeline',
+      Preview: Pipelines,
+      demoDescription:
+        'A file contains Ada three times, Linus twice and Grace once. sort names.txt | uniq -c | sort -nr counts the names and puts the most frequent first.',
     },
   ];
 
   return (
-    <section className={styles.features}>
+    <section className={styles.features} aria-label="Explore the book">
       <div className={styles.featuresContainer}>
         <div className={styles.featureGrid}>
-          {features.map((feature, idx) => (
-            <div key={idx} className={styles.featureCard}>
-              <h3 className={styles.featureTitle}>{feature.title}</h3>
-              <p className={styles.featureDescription}>{feature.description}</p>
-            </div>
+          {features.map(({ id, title, description, href, link, Preview, demoDescription }) => (
+            <article key={id} className={styles.featureCard} aria-labelledby={`${id}-title`}>
+              <div className={styles.featureText}>
+                <h3 id={`${id}-title`} className={styles.featureTitle}>{title}</h3>
+                <p className={styles.featureDescription}>{description}</p>
+                <Link className={styles.featureLink} to={href}>
+                  {link}
+                </Link>
+              </div>
+              <div className={styles.featurePreview}>
+                <TerminalPreview title={title} description={demoDescription} Preview={Preview} />
+              </div>
+            </article>
           ))}
         </div>
       </div>
@@ -118,6 +143,34 @@ function Navbar() {
   );
 }
 
+function BookCtaSection() {
+  return (
+    <section className={styles.bookCta} aria-labelledby="explore-book-title">
+      <h2 id="explore-book-title" className={styles.bookCtaTitle}>
+        Explore the full book
+      </h2>
+      <p className={styles.bookCtaDescription}>
+        Learn shell scripting, Git, Vim and how to build your development
+        environment.
+      </p>
+      <Link
+        className={`${styles.buttonPrimary} ${styles.bookCtaButton}`}
+        to="/introduction/">
+        Read for free
+      </Link>
+      <div className={styles.bookCtaRetailers}>
+        <Link href="https://amzn.to/4ho0F91" data-book-cta="home-finale">
+          Amazon
+        </Link>
+        <span aria-hidden="true">&middot;</span>
+        <Link href="https://nostarch.com/effective-shell" data-book-cta="home-finale">
+          No Starch
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 export default function Home(): JSX.Element {
   const { siteConfig } = useDocusaurusContext();
 
@@ -135,6 +188,7 @@ export default function Home(): JSX.Element {
         </main>
         <div className={styles.bottomSpacer} />
         <FeatureSection />
+        <BookCtaSection />
       </div>
     </>
   );

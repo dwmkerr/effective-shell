@@ -196,11 +196,16 @@
 
 .featureGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
 .featureCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas: 'preview text';
+  align-items: center;
+  gap: 1.5rem;
   padding: 1.25rem;
   border-radius: 8px;
   background: #fff;
@@ -208,16 +213,106 @@
 }
 
 .featureTitle {
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
   color: #333;
 }
 
 .featureDescription {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: #666;
   margin: 0;
+}
+
+.featureText {
+  grid-area: text;
+  min-width: 0;
+}
+
+.featurePreview {
+  grid-area: preview;
+  min-width: 0;
+}
+
+.featureLink {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0;
+  color: #236942;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.featureLink:hover {
+  color: #164b2e;
+}
+
+.featureLink:focus-visible {
+  outline: 3px solid #4a9eff;
+  outline-offset: 4px;
+}
+
+.bookCta {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+  text-align: center;
+}
+
+.bookCtaTitle {
+  margin-bottom: 0.75rem;
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.bookCtaDescription {
+  margin-bottom: 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.bookCtaButton {
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  background: #236cc1;
+}
+
+.bookCtaButton:hover {
+  background: #1b579e;
+}
+
+.bookCtaRetailers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+.bookCtaRetailers a {
+  padding: 0.75rem 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bookCtaRetailers a:hover {
+  color: #fff;
+}
+
+.bookCta a:focus-visible {
+  outline: 3px solid #4a9eff;
+  outline-offset: 4px;
 }
 
 /* Tablet/mobile responsive */
@@ -285,19 +380,22 @@
   }
 
   .featureGrid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
 
   .featureCard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'text' 'preview';
+    gap: 1rem;
     padding: 1rem;
   }
 
   .featureTitle {
-    font-size: 0.95rem;
+    font-size: 1.15rem;
   }
 
   .featureDescription {
-    font-size: 0.8rem;
+    font-size: 0.95rem;
   }
 }

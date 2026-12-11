@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="560" height="280" fill="#d5dae2" font-family="Monaco, Menlo, Consolas, monospace" font-size="20">
+  <title>Move through a command with Ctrl+A and Ctrl+E</title>
+  <rect width="560" height="280" fill="#21252b"/>
+  <path d="M0 0H560V34H0Z" fill="#2c323b"/>
+  <circle cx="19" cy="17" r="5" fill="#ff5f57"/><circle cx="37" cy="17" r="5" fill="#febc2e"/><circle cx="55" cy="17" r="5" fill="#28c840"/>
+  <text x="280" y="22" text-anchor="middle" font-size="12" fill="#b4bbc6">bash - editing a command</text>
+  <text x="24" y="130" fill="#98c379">$</text>
+  <text x="48" y="130" textLength="324" lengthAdjust="spacingAndGlyphs">git commit -m &quot;Fix the build&quot;</text>
+  <g data-frame="0">
+    <path d="M374 110v25" stroke="#98c379" stroke-width="3"/>
+    <text x="24" y="189" font-size="17" fill="#b4bbc6">You're at the end of the command.</text>
+  </g>
+  <g data-frame="1">
+    <path d="M48 110v25" stroke="#98c379" stroke-width="3"/>
+    <rect x="24" y="160" width="106" height="40" rx="6" fill="#39473e"/>
+    <text x="77" y="186" text-anchor="middle" font-size="17" fill="#b9e3bc">Ctrl+A</text>
+    <text x="148" y="186" font-size="17">Jump to the start.</text>
+  </g>
+  <g data-frame="2">
+    <path d="M374 110v25" stroke="#98c379" stroke-width="3"/>
+    <rect x="24" y="160" width="106" height="40" rx="6" fill="#39473e"/>
+    <text x="77" y="186" text-anchor="middle" font-size="17" fill="#b9e3bc">Ctrl+E</text>
+    <text x="148" y="186" font-size="17">Jump back to the end.</text>
+  </g>
+  <path d="M24 229H536" stroke="#3e4651"/>
+  <text x="24" y="257" font-size="15" fill="#b4bbc6">Ctrl+A  start</text>
+  <text x="300" y="257" font-size="15" fill="#b4bbc6">Ctrl+E  end</text>
+</svg>
